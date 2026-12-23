@@ -13,6 +13,7 @@
 <div id="topo"><button id="volta" hidden>Voltar</button><span id="bolsa"><i class="moeda"></i><b id="saldo">0</b><i class="estr"></i><b id="saldoE">0</b></span></div>
 <section id="painel" aria-live="off"><h1 id="pT">Chibi Arena</h1><div id="pC"><p>Carregando os heróis…</p></div></section>
 <div id="hud" hidden>
+  <div id="dano"></div>
   <div id="vida"><span class="t" id="eu"></span><div class="barra"><i id="hp"></i></div><div class="barra fina" id="barSup"><i id="sup"></i></div><span id="grana"><i class="moeda"></i><b id="mCont">0</b></span></div>
   <div id="chefe" hidden><span class="t" id="cNome"></span><div class="barra"><i id="cHp"></i></div></div>
   <div id="rod"><span class="t" id="rTxt"></span><button id="pausa">Pausa</button></div>
@@ -20,9 +21,9 @@
   <div id="aviso" class="t" role="status"></div>
   <div id="combo" class="t"></div>
   <div id="fusao" class="t" hidden></div>
-  <div id="dica">WASD: andar · Clique ou J: atacar · Espaço ou botão direito: absorver · E: Suprema</div>
+  <div id="dica">WASD: andar · Clique ou J: atacar (pode segurar) · Shift: esquivar · Espaço ou botão direito: absorver · E: Suprema</div>
   <div id="pino" hidden><i></i></div>
-  <div id="toque"><button id="bSup">Suprema</button><button id="bAbs">Absorver</button><button id="bAtq">Atacar</button></div>
+  <div id="toque"><button id="bSup">Suprema</button><button id="bAbs">Absorver</button><button id="bEsq">Esquivar</button><button id="bAtq">Atacar</button></div>
 </div>
 <section id="modal" hidden><div role="dialog" aria-modal="true" aria-labelledby="mT"><h2 id="mT"></h2><div id="mX"></div><p id="mP"></p><div id="op"></div></div></section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>

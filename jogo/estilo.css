@@ -111,3 +111,24 @@ body.cine #hud>:not(#aviso){opacity:0}
 .op,.cores{grid-template-columns:78px 44px 1fr 44px}.cores{grid-template-columns:78px 1fr}
 }
 @media(max-height:520px){#painel{padding-top:12px}#painel h1{font-size:27px;margin-bottom:8px}#aviso{top:62px}.go{min-height:50px}#dica{display:none}}
+
+/* Cartões com imagem dos mundos */
+.arte{display:block;background:url(mundos.webp) 0 0/100% 600%;flex:none}
+.quadro{position:relative;display:block;width:100%;padding:0;border-radius:20px;overflow:hidden;aspect-ratio:2.35;text-align:left;box-shadow:0 5px 0 var(--tinta),inset 0 0 0 4px var(--sol)}
+.quadro .arte{position:absolute;inset:0;background-size:100% 600%}
+.quadro::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 4px var(--sol)}
+.quadro>span{position:absolute;left:4px;bottom:4px;max-width:60%;padding:8px 18px 10px 16px;border-radius:0 18px 0 16px;background:#081129e6;font-size:16px;line-height:1.25}
+.quadro b{display:block;font-size:31px;line-height:1.05;color:var(--sol)}
+.atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.mundo{padding:0;overflow:hidden;min-height:0;text-align:left;display:flex;flex-direction:column}
+.mundo .arte{width:100%;aspect-ratio:2}.mundo span{padding:5px 9px 8px;font-size:13px;line-height:1.25}.mundo b{display:block;font-size:16px;line-height:1.1}
+.comarte{padding:0 12px 0 0;overflow:hidden;min-height:78px;align-items:stretch}.comarte .arte{width:104px;background-size:150% 600%;background-position-x:50%!important}.comarte>span,.comarte>small{align-self:center}
+#dano{position:absolute;inset:0;opacity:0;box-shadow:inset 0 0 90px 20px #ff2438}
+#dano.fraco{opacity:.45}#dano.on{animation:dano .4s}
+@keyframes dano{0%{opacity:.85}100%{opacity:0}}
+#toque{width:226px;height:214px}
+#bEsq{left:34px;top:18px;width:78px;height:78px;font-size:15px!important;background:#b9f58a}#bEsq.espera{opacity:.45}
+#bAbs{width:90px;height:90px}
+@media(max-aspect-ratio:17/20){.atlas{gap:8px}.mundo b{font-size:14px}.mundo span{font-size:12px;padding:4px 7px 6px}.quadro{aspect-ratio:2.6}}
+@media(prefers-reduced-motion:reduce){#dano.on{animation:none}}
+body.cine #aviso{top:auto;bottom:9%;font-size:clamp(38px,7vw,72px)}

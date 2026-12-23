@@ -10,6 +10,7 @@ Jogo de luta em arena 3D, feito em three.js, com heróis chibi montados por cód
 - Aventura com 6 mundos, 30 fases e 6 chefes; cada mundo tem seu perigo (vento, veneno, lava, gelo, choque, feixe)
 - 8 modos extras: Torre sem fim, Bagunça, Torneio, Sumô, Chuva de moedas, Resistência, Fila de chefes e Desafio do dia
 - 12 Supremas, 16 melhorias de partida, parceiro que luta junto, baús, níveis, missões do dia e conquistas
+- Combo de três golpes, esquiva com câmera lenta e objetos para usar na luta: caixas, barris, blocos de gelo, molas e portais
 - Teclado e mouse ou toque
 
 ## Como abrir
