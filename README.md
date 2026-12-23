@@ -11,6 +11,8 @@ Jogo de luta em arena 3D, feito em three.js, com heróis chibi montados por cód
 - 8 modos extras: Torre sem fim, Bagunça, Torneio, Sumô, Chuva de moedas, Resistência, Fila de chefes e Desafio do dia
 - 12 Supremas, 16 melhorias de partida, parceiro que luta junto, baús, níveis, missões do dia e conquistas
 - Combo de três golpes, esquiva com câmera lenta e objetos para usar na luta: caixas, barris, blocos de gelo, molas e portais
+- 24 provas com herói e regra fixos, valendo bronze, prata ou ouro
+- Pesadelo: as 30 fases com inimigos mais fortes e poderes especiais (blindado, explosivo, veloz, vampiro, divisível, fantasma)
 - Teclado e mouse ou toque
 
 ## Como abrir
