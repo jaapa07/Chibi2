@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Chibis na mesa</title>
+<meta name="claude:search" content="Jogo 3D no navegador em que o jogador conduz um bando de personagens chibi minúsculos por uma cozinha gigante. Cada chibi tem cabelo, nome e expressões próprias, e o líder é personalizável na abertura. Eles se empilham em torre, se deitam em ponte ou viram uma bola, e cada amigo acordado aumenta o alcance do grupo. Há um gato laranja que tenta dar patadas e uma vela de bolo para acender no final. Aventura e plataforma, no espírito de Pikmin.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14284f;--paper:#fff;--red:#d8322f;--sun:#ffc933}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#2f6fb5;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+h1,h2,b,.n{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+#top{position:fixed;inset:16px 16px auto;display:flex;justify-content:space-between;align-items:start;gap:12px;pointer-events:none}
+#conta{background:var(--paper);border-radius:14px;padding:6px 16px 8px;box-shadow:0 4px 0 #14284f40}
+#conta .n{font-size:34px;line-height:1.05;display:block}
+#conta span:last-child{font-size:14px}
+#som{pointer-events:auto;background:var(--paper);border-radius:14px;padding:0 16px;box-shadow:0 4px 0 #14284f40;font-size:15px}
+#aviso{position:fixed;left:50%;top:112px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:14px;text-align:center;width:max-content;max-width:calc(100% - 32px);opacity:0;transition:opacity .25s;pointer-events:none}
+#aviso.on{opacity:1}
+#acoes{position:fixed;right:16px;bottom:20px;display:flex;gap:12px;align-items:end}
+#acoes button{border-radius:20px;background:var(--paper);box-shadow:0 6px 0 #14284f55;padding:10px 18px;text-align:center;line-height:1.15;touch-action:none}
+#acoes button:active{transform:translateY(4px);box-shadow:0 2px 0 #14284f55}
+#acoes b{display:block;font-size:22px}
+#acoes small{font-size:14px;display:block}
+#juntar{min-width:150px;min-height:76px}
+#juntar.pode{background:var(--sun)}
+#juntar.falta{background:#ffd9d6}
+#bola{min-height:64px}
+#bola.on{background:var(--red);color:#fff}
+.painel{position:fixed;left:clamp(16px,5vw,64px);bottom:clamp(20px,6vh,64px);width:min(430px,calc(100% - 32px));background:var(--paper);border-radius:24px;padding:24px 26px 26px;box-shadow:0 8px 0 #14284f55;max-height:calc(100% - 40px);overflow:auto}
+.painel h1,.painel h2{margin:0 0 8px;font-size:clamp(34px,7vw,50px);line-height:1.02;color:var(--red)}
+.painel p{margin:0 0 14px}
+.painel ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px;font-size:15px}
+.painel li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}
+.painel li b{font-size:17px}
+#criador{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#criador button{background:#e4eefa;border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:15px}
+#criador button:active{background:#c9dcf2}
+#criador #m-cabelo{flex:1 0 100%;justify-content:space-between}
+#criador i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink)}
+#criador #sortear{background:var(--sun)}
+.go{background:var(--red);color:#fff;border-radius:16px;padding:10px 28px;font:400 22px "Lilita One",Nunito,sans-serif;box-shadow:0 5px 0 #8d1715}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #8d1715}
+.go:disabled{opacity:.6}
+@media(max-width:600px){#acoes b{font-size:19px}#juntar{min-width:132px}.painel{padding:16px 18px 18px;bottom:16px}.painel p{font-size:15px;margin-bottom:10px}#criador{margin-bottom:10px}.painel ul{gap:3px;margin-bottom:12px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Cozinha em 3D"></canvas>
+<div id="top" hidden>
+  <div id="conta"><span class="n" id="num">3 de 27</span><span id="tempo">0:00</span></div>
+  <button id="som" aria-pressed="true">Som ligado</button>
+</div>
+<div id="aviso" role="status"></div>
+<div id="acoes" hidden>
+  <button id="bola"><b>Bola</b><small>Shift</small></button>
+  <button id="juntar"><b id="jt">Juntar</b><small id="js">Espaço</small></button>
+</div>
+<section class="painel" id="inicio">
+  <h1>Chibis na mesa</h1>
+  <p>É aniversário do gato. Monte seu chibi de três centímetros, acorde os amigos e acendam a vela do bolo. Escada e ponte são vocês.</p>
+  <div id="criador">
+    <button id="m-cabelo">Cabelo <span id="v-cabelo"></span></button>
+    <button id="m-fio">Cor <i id="v-fio"></i></button>
+    <button id="m-roupa">Roupa <i id="v-roupa"></i></button>
+    <button id="m-pele">Pele <i id="v-pele"></i></button>
+    <button id="sortear">Sortear</button>
+  </div>
+  <ul>
+    <li><b>Andar</b><span>WASD, setas ou arraste na tela</span></li>
+    <li><b>Juntar</b><span>Espaço: vira torre ou ponte</span></li>
+    <li><b>Bola</b><span>Shift: rola e quebra biscoitos</span></li>
+  </ul>
+  <button class="go" id="jogar" disabled>Carregando…</button>
+</section>
+<section class="painel" id="fim" hidden>
+  <h2>Parabéns, gato!</h2>
+  <p id="placar"></p>
+  <button class="go" id="denovo">Jogar de novo</button>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>
