@@ -388,5 +388,6 @@ const DEF = {
     }
   }
 };
-return { criar: (id, lado = 2048) => new Heroi(id, DEF[id], lado), lista: Object.keys(DEF), DEF };
+return { criar: (id, lado = 2048) => new Heroi(id, DEF[id], lado), lista: Object.keys(DEF), DEF,
+  kit: { Heroi, MAT, aro, std, V, esf, caps, cil, tor, lat, tubo, ext, caixa, deformar, mecha, aba, cranio, deitar, lamina, escudoF, curvar, ouro, aco, acoE, calmo, mix, suave, clamp } };
 })();
